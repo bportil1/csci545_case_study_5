@@ -27,46 +27,16 @@ app = Dash(__name__)
 app.title = "HCI Principles Demo"
 
 # ============================================================
-# SIMPLE PLACEHOLDER FIGURES
-# ============================================================
-
-blank_fig = go.Figure()
-blank_fig.update_layout(
-    template="plotly_dark",
-    height=300,
-    margin=dict(l=20, r=20, t=40, b=20)
-)
-
-# ============================================================
 # TAB CONTENTS
 # ============================================================
-
-'''
-uncanny_fig = go.Figure()
-
-uncanny_fig.add_scatter(
-    x=[1, 2, 3],
-    y=[8, 4, 9],
-    mode="lines+markers",
-    name="Comfort Level"
-)
-
-uncanny_fig.update_layout(
-    title="Human Realism vs Comfort",
-    xaxis_title="AI Human Realism",
-    yaxis_title="User Comfort",
-    template="plotly_dark",
-    height=350
-)
-'''
 
 uncanny_tab = html.Div([
 
     html.H2("Uncanny Valley"),
 
     html.P(
-        "This demonstration compares robotic responses "
-        "with awkward human-like AI behavior."
+        "This demonstration compares logical baseline machine-like responses "
+        "with how a machine may attempt to speak more casually."
     ),
 
     # --------------------------------------------------------
@@ -78,7 +48,7 @@ uncanny_tab = html.Div([
         # ROBOTIC RESPONSE
         html.Div([
 
-            html.H3("Clearly Artificial"),
+            html.H3("Logical Machine-Like"),
 
             html.Div([
                 html.P(
@@ -102,7 +72,7 @@ uncanny_tab = html.Div([
         # ALMOST HUMAN RESPONSE
         html.Div([
 
-            html.H3("Almost Human"),
+            html.H3("Machine attempt at Casual Human-like talk"),
 
             html.Div([
 
@@ -139,14 +109,17 @@ uncanny_tab = html.Div([
 
     html.Div([
 
-        html.H3("Why This Feels Uncomfortable"),
+        html.H3("Discussion"),
 
         html.P(
-            "The second response attempts to imitate "
-            "human hesitation and emotion, but does not "
-            "behave naturally enough to feel fully human. "
-            "This mismatch can create discomfort known as "
-            "the Uncanny Valley effect."
+            "The first response is strictly logical and "
+            "only informs the user that is processing the "
+            "request. As such, this response is not likely "
+            "inspire an emotional response. The second on "
+            "the other hand gives the impression that instead "
+            "of a search for information, the system is "
+            "making an inference. This mismatch can create "
+            "discomfort known as the Uncanny Valley effect."
         )
 
     ], style={
@@ -156,50 +129,9 @@ uncanny_tab = html.Div([
         "borderRadius": "12px"
     }),
 
-    # --------------------------------------------------------
-    # GRAPH
-    # --------------------------------------------------------
-
-    #dcc.Graph(figure=uncanny_fig)
-
 ], style={
     "padding": "20px"
 })
-
-'''
-uncanny_tab = html.Div([
-    html.H2("Uncanny Valley"),
-    html.P(
-        "This tab demonstrates discomfort caused by "
-        "near-human digital representations."
-    ),
-
-    html.Div([
-        html.Div([
-            html.H3("Cartoon"),
-            html.Div("🙂", style={"fontSize": "80px"})
-        ], className="card"),
-
-        html.Div([
-            html.H3("Robot"),
-            html.Div("🤖", style={"fontSize": "80px"})
-        ], className="card"),
-
-        html.Div([
-            html.H3("Almost Human"),
-            html.Div("😐", style={
-                "fontSize": "80px",
-                "filter": "grayscale(100%)"
-            })
-        ], className="card"),
-    ], style={
-        "display": "flex",
-        "gap": "20px"
-    }),
-
-    dcc.Graph(figure=blank_fig)
-])
-'''
 
 # ------------------------------------------------------------
 
@@ -240,7 +172,26 @@ typography_tab = html.Div([
         "gap": "20px"
     }),
 
-    dcc.Graph(figure=blank_fig)
+    html.Div([
+
+        html.H3("Discussion"),
+
+        html.P(
+            "Both examples of text with different character spacing "
+            "and font sizes have similar amounts of information "
+            "to convey and yet the first example, with condensed text "
+            "is much more difficult to read. The second on the "
+            "other hand is much more accessible for those "
+            "without perfect vision."
+        )
+
+    ], style={
+        "marginTop": "30px",
+        "padding": "20px",
+        "backgroundColor": "#1F1F1F",
+        "borderRadius": "12px"
+    }),
+
 ])
 
 # ------------------------------------------------------------
@@ -256,13 +207,13 @@ performance_tab = html.Div([
     html.Div([
         html.Div([
             html.H3("Fast Minimal UI"),
-            html.Button("Quick Action")
+            html.Button("Begin Processing")
         ], className="card"),
 
         html.Div([
-            html.H3("Fancy Preferred UI"),
+            html.H3("Aesthetically Pleasing UI"),
             html.Button(
-                "Animated Action",
+                "Begin Processing",
                 style={
                     "backgroundColor": "#00CC96",
                     "color": "black",
@@ -277,7 +228,27 @@ performance_tab = html.Div([
         "gap": "20px"
     }),
 
-    dcc.Graph(figure=blank_fig)
+    html.Div([
+
+        html.H3("Discussion"),
+
+        html.P(
+            "Both examples of buttons implement the "
+            "same underlying machinery but on a quick "
+            "inspection new users will, on a first "
+            "impression assume the aesthetically "
+            "pleasing buttons are from a website that "
+            "is more developed even if the second is "
+            "functionally equivalent to the first."
+        )
+
+    ], style={
+        "marginTop": "30px",
+        "padding": "20px",
+        "backgroundColor": "#1F1F1F",
+        "borderRadius": "12px"
+    }),
+
 ])
 
 # ------------------------------------------------------------
@@ -310,7 +281,27 @@ feedback_tab = html.Div([
         )
     ]),
 
-    dcc.Graph(figure=blank_fig)
+    html.Div([
+
+        html.H3("Discussion"),
+
+        html.P(
+            "Both buttons perform the same underlying "
+            "procedures but the first has no interaction "
+            "mechanism and as such the user has no way of "
+            "knowing if the request was accepted. The second "
+            "button on the other hand clearly denotes its "
+            "current status so that users are not left "
+            "wondering if the system is functional."
+        )
+
+    ], style={
+        "marginTop": "30px",
+        "padding": "20px",
+        "backgroundColor": "#1F1F1F",
+        "borderRadius": "12px"
+    }),
+
 ])
 
 # ------------------------------------------------------------
@@ -345,7 +336,25 @@ nudging_tab = html.Div([
         )
     ], className="card"),
 
-    dcc.Graph(figure=blank_fig)
+    html.Div([
+
+        html.H3("Discussion"),
+
+        html.P(
+            "Users are more likely to accept pre-selected "
+            "options than read a long list of options even "
+            "if it may be the healthiest option. By "
+            "making healthy options the default, we reduce "
+            "cognitive load on the user."
+        )
+
+    ], style={
+        "marginTop": "30px",
+        "padding": "20px",
+        "backgroundColor": "#1F1F1F",
+        "borderRadius": "12px"
+    }),
+
 ])
 
 # ============================================================
